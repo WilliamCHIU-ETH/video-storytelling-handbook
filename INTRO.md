@@ -13,7 +13,7 @@
 
 它們可以同時存在：一個 Beat 可以由四個 Shot 完成；其中一個是 A-roll、三個是 B-roll；四個 Shot 又可以使用不同的 Visual Language。
 
-![Beat、Visual Segment 與 HyperFrames Clip 的關係](diagrams/beat-visual-unit-map.png)
+[![Beat、Visual Segment 與 HyperFrames Clip 的關係](diagrams/beat-visual-unit-map.png)](diagrams/beat-visual-unit-map.png#zoomable-image)
 
 同一個畫面也可能同時是一個 HyperFrames clip、一段 graphic B-roll，以及 Card 形式的 visual segment；這些名稱回答的是不同問題，不互相排斥。
 

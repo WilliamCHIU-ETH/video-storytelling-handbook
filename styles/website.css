@@ -64,6 +64,167 @@
   width: 100%;
 }
 
+.zoomable-image {
+  margin: 2rem 0 2.2rem;
+}
+
+.zoomable-image__viewport {
+  background:
+    linear-gradient(rgba(55, 53, 47, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(55, 53, 47, 0.035) 1px, transparent 1px),
+    #f7f6f3;
+  background-size: 24px 24px;
+  border: 1px solid #e1e0dc;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(55, 53, 47, 0.04);
+  height: clamp(280px, 56vw, 430px);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-y;
+}
+
+.zoomable-image__viewport.is-zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+
+.zoomable-image__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.zoomable-image__viewport:focus-visible {
+  box-shadow: 0 0 0 3px rgba(56, 88, 214, 0.2);
+  outline: 2px solid var(--reading-accent);
+  outline-offset: 2px;
+}
+
+.zoomable-image__stage {
+  inset: 0;
+  position: absolute;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.markdown-section .zoomable-image__image {
+  display: block;
+  height: 100%;
+  margin: 0;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  width: 100%;
+}
+
+.zoomable-image__toolbar {
+  align-items: center;
+  backdrop-filter: blur(12px);
+  background: rgba(251, 251, 250, 0.92);
+  border: 1px solid rgba(55, 53, 47, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(55, 53, 47, 0.1);
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+}
+
+.zoomable-image__button,
+.markdown-section .zoomable-image__original {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+  color: #4d4b46;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 13px;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+  min-width: 32px;
+  padding: 0 9px;
+  text-decoration: none;
+}
+
+.zoomable-image__button:hover,
+.markdown-section .zoomable-image__original:hover {
+  background: rgba(55, 53, 47, 0.08);
+  color: #37352f;
+  text-decoration: none;
+}
+
+.zoomable-image__button:focus-visible,
+.markdown-section .zoomable-image__original:focus-visible {
+  box-shadow: 0 0 0 2px rgba(56, 88, 214, 0.22);
+  outline: 1px solid var(--reading-accent);
+}
+
+.zoomable-image__button:disabled {
+  color: #a7a6a2;
+  cursor: default;
+}
+
+.zoomable-image__button:disabled:hover {
+  background: transparent;
+}
+
+.zoomable-image__zoom-level {
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+}
+
+.markdown-section .zoomable-image__original {
+  border-left: 1px solid rgba(55, 53, 47, 0.12);
+  border-radius: 0 5px 5px 0;
+  margin-left: 2px;
+  white-space: nowrap;
+}
+
+.zoomable-image__caption {
+  align-items: baseline;
+  color: var(--reading-muted);
+  display: flex;
+  font-size: 13px;
+  gap: 0.5rem;
+  justify-content: space-between;
+  line-height: 1.55;
+  margin-top: 0.65rem;
+}
+
+.zoomable-image__caption kbd {
+  background: #f7f6f3;
+  border: 1px solid #deddd9;
+  border-bottom-color: #cfcec9;
+  border-radius: 4px;
+  box-shadow: 0 1px 0 #cfcec9;
+  color: #5c5a55;
+  font-family: inherit;
+  font-size: 0.92em;
+  padding: 0.05em 0.35em;
+}
+
+.zoomable-image__mobile-help {
+  display: none;
+}
+
+.zoomable-image__status {
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
 @media (max-width: 600px) {
   .book-body .page-wrapper .page-inner {
     padding: 2rem 1.25rem 4rem;
@@ -77,5 +238,33 @@
   .markdown-section table {
     display: block;
     overflow-x: auto;
+  }
+
+  .zoomable-image {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+  }
+
+  .zoomable-image__viewport {
+    height: clamp(240px, 68vw, 340px);
+  }
+
+  .zoomable-image__toolbar {
+    right: 8px;
+    top: 8px;
+  }
+
+  .zoomable-image__button,
+  .markdown-section .zoomable-image__original {
+    height: 36px;
+    min-width: 36px;
+  }
+
+  .zoomable-image__desktop-help {
+    display: none;
+  }
+
+  .zoomable-image__mobile-help {
+    display: inline;
   }
 }

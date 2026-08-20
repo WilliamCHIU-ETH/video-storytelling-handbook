@@ -3,6 +3,12 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const outputRoot = path.resolve("_book");
+const zoomableImageSource = path.resolve("scripts/zoomable-image.js");
+const zoomableImageOutput = path.join(
+  outputRoot,
+  "assets",
+  "zoomable-image.js",
+);
 
 const copiedConfig = path.join(outputRoot, "book.json");
 if (fs.existsSync(copiedConfig)) {
@@ -18,10 +24,28 @@ function walk(directory) {
 
 const htmlFiles = walk(outputRoot).filter((file) => file.endsWith(".html"));
 
+fs.mkdirSync(path.dirname(zoomableImageOutput), { recursive: true });
+fs.copyFileSync(zoomableImageSource, zoomableImageOutput);
+
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const localized = html.replace('<html lang="" >', '<html lang="zh-Hant">');
-  fs.writeFileSync(file, localized);
+
+  if (!localized.includes("markdown-section")) {
+    fs.writeFileSync(file, localized);
+    continue;
+  }
+
+  const scriptReference = path
+    .relative(path.dirname(file), zoomableImageOutput)
+    .split(path.sep)
+    .join("/");
+  const enhanced = localized.replace(
+    "</body>",
+    `    <script src="${scriptReference}" defer></script>\n\n</body>`,
+  );
+
+  fs.writeFileSync(file, enhanced);
 }
 
 const brokenReferences = [];

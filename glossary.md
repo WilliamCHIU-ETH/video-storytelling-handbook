@@ -4,10 +4,10 @@
 
 | 詞彙 | 分類 | 簡短定義 | 詳見 |
 | --- | --- | --- | --- |
-| Frame | 影視術語 | 影片中的單一畫格 | [四個理解維度](chapters/01-mental-model.md) |
-| Shot | 影視術語 | 一次連續拍攝或沒有切斷的畫面 | [四個理解維度](chapters/01-mental-model.md) |
-| Scene | 影視術語 | 同一時空、事件或戲劇情境中的段落 | [四個理解維度](chapters/01-mental-model.md) |
-| Sequence | 影視術語 | 完成較大敘事任務的一組 Scene／Beat | [四個理解維度](chapters/01-mental-model.md) |
+| Frame | 影視術語 | 影片中的單一畫格 | [四個理解維度](INTRO.md) |
+| Shot | 影視術語 | 一次連續拍攝或沒有切斷的畫面 | [四個理解維度](INTRO.md) |
+| Scene | 影視術語 | 同一時空、事件或戲劇情境中的段落 | [四個理解維度](INTRO.md) |
+| Sequence | 影視術語 | 完成較大敘事任務的一組 Scene／Beat | [四個理解維度](INTRO.md) |
 | Beat | 敘事術語 | 理解、情緒或決定的一次推進 | [Beat](chapters/02-beat.md) |
 | A-roll | 剪輯術語 | 承載主要敘事骨幹的素材 | [A-roll、B-roll 與敘事責任](chapters/03-rolls-and-responsibility.md) |
 | B-roll | 剪輯術語 | 補充證據、情境、關係或支援剪接的素材 | [A-roll、B-roll 與敘事責任](chapters/03-rolls-and-responsibility.md) |

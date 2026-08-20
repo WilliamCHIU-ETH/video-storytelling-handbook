@@ -2,6 +2,9 @@
   "title": "影音視覺敘事",
   "description": "從影音 Domain Knowledge 建立更好的 AI 協作能力",
   "language": "zh-tw",
+  "structure": {
+    "readme": "INTRO.md"
+  },
   "styles": {
     "website": "styles/website.css"
   },

@@ -1,0 +1,81 @@
+:root {
+  --reading-text: #202124;
+  --reading-muted: #68707a;
+  --reading-accent: #3858d6;
+  --reading-border: #e4e7ec;
+  --reading-code: #f4f6f8;
+}
+
+.book.font-family-1,
+.book-summary,
+.book-body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+.book-body .page-wrapper .page-inner {
+  max-width: 760px;
+  padding: 3.2rem 2.4rem 5rem;
+}
+
+.markdown-section {
+  color: var(--reading-text);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3 {
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.markdown-section h1 {
+  margin-bottom: 1.5rem;
+}
+
+.markdown-section h2 {
+  border-bottom: 1px solid var(--reading-border);
+  margin-top: 3rem;
+  padding-bottom: 0.55rem;
+}
+
+.markdown-section p,
+.markdown-section ul,
+.markdown-section ol {
+  margin-bottom: 1.2rem;
+}
+
+.markdown-section blockquote {
+  border-left: 4px solid var(--reading-accent);
+  color: var(--reading-muted);
+  padding: 0.35rem 1.2rem;
+}
+
+.markdown-section code {
+  background: var(--reading-code);
+  border-radius: 4px;
+  padding: 0.12em 0.35em;
+}
+
+.markdown-section table {
+  display: table;
+  font-size: 0.94em;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .book-body .page-wrapper .page-inner {
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .markdown-section {
+    font-size: 16px;
+    line-height: 1.78;
+  }
+
+  .markdown-section table {
+    display: block;
+    overflow-x: auto;
+  }
+}

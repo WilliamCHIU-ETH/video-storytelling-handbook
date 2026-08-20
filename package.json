@@ -1,0 +1,14 @@
+{
+  "name": "video-visual-storytelling",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Traditional Chinese learning system for video domain knowledge and AI collaboration.",
+  "scripts": {
+    "build": "honkit build . _book && node scripts/postbuild.mjs",
+    "serve": "honkit serve .",
+    "test": "npm run build"
+  },
+  "devDependencies": {
+    "honkit": "6.2.2"
+  }
+}

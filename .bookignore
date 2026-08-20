@@ -1,0 +1,9 @@
+.github/
+.bookignore
+.gitignore
+AGENTS.md
+book.json
+lab/
+package.json
+package-lock.json
+scripts/

@@ -4,6 +4,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const outputRoot = path.resolve("_book");
 
+const copiedConfig = path.join(outputRoot, "book.json");
+if (fs.existsSync(copiedConfig)) {
+  fs.rmSync(copiedConfig);
+}
+
 function walk(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const entryPath = path.join(directory, entry.name);
